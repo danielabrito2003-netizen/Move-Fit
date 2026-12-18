@@ -1,249 +1,168 @@
-# Move&Fit
 
-Academic Android application developed as part of the **Mobile Device Programming** course of the Computer Systems Engineering degree.
+# Move&Fit — Android Fitness Application
 
-## 📌 About the Project
+Move&Fit is an Android fitness application developed with Kotlin and Jetpack Compose, designed to support physical activity tracking, workout management and nutrition-related information.
 
-**Move&Fit** is a mobile fitness application designed to promote healthier lifestyles by supporting physical activity tracking, workout plan management and nutrition-related information.
+## Project Overview
 
-The application was developed in **Kotlin** using **Jetpack Compose** and follows an adaptation of **Clean Architecture**, separating the project into Presentation, Domain and Data layers.
+The application follows an adaptation of Clean Architecture, separating presentation, business logic and data management into independent layers.
 
-## ✨ Main Features
+The project combines mobile development, user authentication, local data persistence and remote data synchronization.
 
-- User registration and authentication
-- Physical activity registration and tracking
-- Workout plan management
-- Activity statistics
-- Nutrition tips and recommendations
-- User dashboard
-- Local data persistence
-- Data synchronization with Firebase
-- Structure prepared for future integration with wearable devices
+## Features
 
-## 🛠 Technologies
+- User registration and authentication.
+- Physical activity tracking.
+- Workout plan management.
+- Activity statistics.
+- Nutrition tips and recommendations.
+- User dashboard.
+- Local data persistence.
+- Firebase data synchronization.
 
-- Kotlin
-- Android
-- Jetpack Compose
-- Firebase Authentication
-- Firebase Realtime Database
-- Room
-- Retrofit
-- Gson
-- OkHttp
-- AndroidX
-- Material 3
-- Git & GitHub
+## Technology Stack
 
-## 🏗 Architecture
+| Category | Technologies |
+|---|---|
+| Programming Language | Kotlin |
+| Platform | Android |
+| User Interface | Jetpack Compose, Material 3 |
+| Architecture | Clean Architecture, ViewModels |
+| Authentication | Firebase Authentication |
+| Remote Database | Firebase Realtime Database |
+| Local Database | Room |
+| Networking | Retrofit, OkHttp, Gson |
+| Version Control | Git, GitHub |
 
-Move&Fit follows an adaptation of **Clean Architecture**, organized into three main layers:
+## Architecture
 
-- **Presentation** — Screens, ViewModels, UI components and navigation
-- **Domain** — Models, repository interfaces and use cases
-- **Data** — Local and remote data sources, repositories and database management
+The project follows an adaptation of Clean Architecture with three main layers:
 
-This separation helps maintain a modular structure and a clear separation of responsibilities.
+### Presentation Layer
 
-## 📂 Project Structure
+- Jetpack Compose screens.
+- ViewModels and UI state management.
+- Navigation.
+- Reusable interface components.
+
+### Domain Layer
+
+- Domain models.
+- Repository interfaces.
+- Use cases.
+- Application business logic.
+
+### Data Layer
+
+- Local and remote data sources.
+- Repository implementations.
+- Room database.
+- Firebase services.
+- Data transfer objects.
+
+## Project Structure
 
 ```text
 MoveFit/
-│
 ├── app/
-│   └── src/
-│       └── main/
-│           └── java/pt/ipca/movefit/
-│
-│               ├── presentation/                   # Camada da Interface (UI)
-│               │   ├── login/
-│               │   │   ├── LoginScreen.kt          # UI do ecrã de login
-│               │   │   └── LoginViewModel.kt       # Lógica de autenticação
-│               │   │
-│               │   ├── register/
-│               │   │   ├── RegisterScreen.kt       # UI para registo de novos utilizadores
-│               │   │   └── RegisterViewModel.kt    # Validação de formulário e lógica de registo
-│               │   │
-│               │   ├── dashboard/
-│               │   │   ├── DashboardScreen.kt      # Ecrã principal com acesso às funcionalidades
-│               │   │   └── DashboardViewModel.kt   # Geração de dados para o dashboard
-│               │   │
-│               │   ├── activity/
-│               │   │   ├── ActivityScreen.kt       # UI para registar e visualizar atividades
-│               │   │   └── ActivityViewModel.kt    # Gestão de estado e envio de dados de atividade
-│               │   │
-│               │   ├── plan/
-│               │   │   ├── PlanScreen.kt           # Interface dos planos de treino
-│               │   │   └── PlanViewModel.kt        # Lógica para exibir ou gerar planos
-│               │   │
-│               │   ├── nutrition/
-│               │   │   ├── NutritionScreen.kt      # UI para sugestões nutricionais
-│               │   │   └── NutritionViewModel.kt   # Lógica para gerir dicas de nutrição
-│               │   │
-│               │   ├── ui/
-│               │   │   ├── components/             # Componentes reutilizáveis (cards, botões, etc.)
-│               │   │   └── theme/
-│               │   │       ├── Color.kt            # Palete de cores da app
-│               │   │       ├── Shape.kt            # Definição de cantos e formas
-│               │   │       ├── Theme.kt            # Configuração geral do tema
-│               │   │       └── Type.kt             # Tipografia
-│               │   │
-│               │   └── MainNavigation.kt           # Gestão das rotas entre ecrãs
-│               │
-│               ├── domain/                         # Camada de negócio
-│               │   ├── model/
-│               │   │   ├── User.kt                 # Modelo de utilizador
-│               │   │   ├── Activity.kt             # Modelo de atividade física
-│               │   │   ├── Plan.kt                 # Modelo de plano de treino
-│               │   │   ├── WearableData.kt         # Dados recebidos de wearables
-│               │   │   └── Nutrition.kt            # Modelo de sugestão nutricional
-│               │   │
-│               │   ├── repository/
-│               │   │   ├── AuthRepository.kt       # Interface de autenticação
-│               │   │   ├── ActivityRepository.kt   # Interface para atividades físicas
-│               │   │   ├── PlanRepository.kt       # Interface para planos
-│               │   │   ├── WearableRepository.kt   # Interface para integração com wearables
-│               │   │   └── NutritionRepository.kt  # Interface para sugestões nutricionais
-│               │   │
-│               │   └── usecase/
-│               │       ├── Auth/
-│               │       │   └── LoginUserUseCase.kt, RegisterUserUseCase.kt
-│               │       │       # Casos de uso de autenticação
-│               │       │
-│               │       ├── Activity/
-│               │       │   └── RegisterActivityUseCase.kt, GetStatsUseCase.kt
-│               │       │       # Registo e estatísticas
-│               │       │
-│               │       ├── Plan/
-│               │       │   └── GeneratePlanUseCase.kt
-│               │       │       # Geração de planos
-│               │       │
-│               │       ├── Wearable/
-│               │       │   └── SyncWearableDataUseCase.kt
-│               │       │       # Sincronização com wearables
-│               │       │
-│               │       └── Nutrition/
-│               │           └── GetNutritionTipsUseCase.kt
-│               │               # Obter sugestões de nutrição
-│               │
-│               ├── data/                           # Camada de dados (local e remoto)
-│               │   ├── local/
-│               │   │   ├── dao/
-│               │   │   │   ├── ActivityDao.kt      # DAO de atividades (Room)
-│               │   │   │   └── PlanDao.kt          # DAO de planos (Room)
-│               │   │   │
-│               │   │   ├── database/
-│               │   │   │   └── MoveFitDatabase.kt  # Configuração da base de dados Room
-│               │   │   │
-│               │   │   └── entity/
-│               │   │       ├── ActivityEntity.kt   # Entidade local de atividade
-│               │   │       ├── PlanEntity.kt       # Entidade local de plano
-│               │   │       └── UserEntity.kt       # Entidade local de utilizador
-│               │   │
-│               │   ├── remote/
-│               │   │   ├── api/
-│               │   │   │   ├── AuthService.kt      # Operações com Firebase Auth
-│               │   │   │   ├── ActivityService.kt  # Comunicação com Firebase DB (atividades)
-│               │   │   │   └── PlanService.kt      # Comunicação com Firebase DB (planos)
-│               │   │   │
-│               │   │   └── dto/
-│               │   │       ├── AuthDto.kt           # Dados de autenticação recebidos
-│               │   │       └── PlanDto.kt           # Dados de plano recebidos
-│               │   │
-│               │   └── repository/
-│               │       ├── AuthRepositoryImpl.kt       # Implementação do repositório Auth
-│               │       ├── ActivityRepositoryImpl.kt   # Implementação das atividades
-│               │       └── PlanRepositoryImpl.kt       # Implementação dos planos
-│               │
-│               ├── firebase/
-│               │   └── FirebaseConfig.kt           # Inicialização e configuração do Firebase
-│               │
-│               ├── MyApplication.kt                # Inicialização da app
-│               └── MainActivity.kt                 # Entrada principal da aplicação
-│
+│   └── src/main/java/pt/ipca/movefit/
+│       ├── presentation/
+│       │   ├── login/
+│       │   ├── register/
+│       │   ├── dashboard/
+│       │   ├── activity/
+│       │   ├── plan/
+│       │   ├── nutrition/
+│       │   └── ui/
+│       ├── domain/
+│       │   ├── model/
+│       │   ├── repository/
+│       │   └── usecase/
+│       ├── data/
+│       │   ├── local/
+│       │   ├── remote/
+│       │   └── repository/
+│       ├── firebase/
+│       └── MainActivity.kt
 ├── test/
-│   └── pt/ipca/movefit/
-│       └── android/dao/
-│           └── ActivityDaoTest.kt                  # Testes de base de dados
-│
-├── .gitignore                                      # Exclusão de ficheiros desnecessários/sensíveis
-├── README.md                                       # Documentação do projeto
-└── build.gradle.kts                                # Configuração do projeto
+├── README.md
+└── build.gradle.kts
 ```
 
-## 🔄 Data Flow
+## Application Data Flow
 
-### 1. Application Start
+```mermaid
+flowchart TD
+    A[Jetpack Compose UI] --> B[ViewModels]
+    B --> C[Use Cases]
+    C --> D[Repository Interfaces]
+    D --> E[Repository Implementations]
+    E --> F[Room Database]
+    E --> G[Firebase Realtime Database]
+    E --> H[Firebase Authentication]
+```
 
-The application starts in `MainActivity.kt`, which initializes the main navigation through `MainNavigation.kt`.
+## Technical Skills Demonstrated
 
-Navigation between screens is managed through routes defined in the application.
+### Software Engineering
 
-### 2. Authentication
+- Kotlin programming.
+- Android application development.
+- Component-based mobile UI development.
+- Clean Architecture principles.
+- Repository pattern.
+- Separation of responsibilities.
+- UI state management.
 
-The user interacts with `LoginScreen.kt`, which communicates with `LoginViewModel.kt`.
+### Data Management & Integration
 
-The ViewModel uses the authentication use cases and repository implementation to communicate with **Firebase Authentication**.
+- Data modelling.
+- Local database persistence.
+- Remote data synchronization.
+- Data access objects (DAO).
+- Firebase integration.
+- User authentication.
 
-### 3. User Registration
+## Getting Started
 
-`RegisterScreen.kt` interacts with `RegisterViewModel.kt`, which uses the registration use case and authentication repository to register users.
+### Prerequisites
 
-### 4. Dashboard
+- Android Studio.
+- Android SDK.
+- Firebase project configuration.
 
-After authentication, `DashboardScreen.kt` provides access to the application's main areas, including activities, workout plans and nutrition.
+### Setup
 
-### 5. Activity Management
+1. Clone the repository.
+2. Open the project in Android Studio.
+3. Synchronize the Gradle dependencies.
+4. Configure Firebase for the application.
+5. Run the application using an Android emulator or physical Android device.
 
-Physical activities are managed through `ActivityScreen.kt` and `ActivityViewModel.kt`.
+## Testing
 
-Activity information passes through the corresponding use cases and repository implementation, with support for local persistence and Firebase synchronization.
+The project includes data-layer test structures, including ActivityDaoTest.kt.
 
-### 6. Workout Plans
+## Current Limitations
 
-`PlanViewModel.kt` interacts with the plan use cases and repository implementation to manage workout plan information.
+Wearable device integration was considered as a future extension.
 
-Plan data can also be synchronized through the corresponding remote service.
+The project includes models, repositories and use cases prepared for wearable data, but full wearable integration is not presented as an implemented feature.
 
-### 7. Nutrition
+## Future Improvements
 
-`NutritionViewModel.kt` uses the nutrition use case to provide nutrition-related tips and recommendations.
+- Wearable device integration.
+- Expanded automated testing.
+- Additional activity statistics.
+- Improved data synchronization.
+- Enhanced user experience.
 
-### 8. Wearable Integration
+## Academic Context
 
-The project includes models, repositories and use cases prepared for wearable data.
+Developed during the 2024/2025 academic year as part of the Mobile Device Programming course of the Computer Systems Engineering degree.
 
-Wearable integration was considered as an **optional/future extension** and is not presented as a fully implemented feature.
-
-## 💾 Data Management
-
-Move&Fit uses different technologies for data management:
-
-- **Room** for local data persistence
-- **Firebase Realtime Database** for remote data synchronization
-- **Firebase Authentication** for user authentication
-- Repository interfaces and implementations to separate the Domain and Data layers
-
-## 🧪 Testing
-
-The project includes test structures for validating parts of the application's data layer, including `ActivityDaoTest.kt`.
-
-## 🎓 Academic Context
-
-Developed during the **2024/2025 academic year** as an academic project for the **Mobile Device Programming** course of the Computer Systems Engineering degree.
-
-The project provided practical experience in:
-
-- Kotlin development
-- Android application development
-- Jetpack Compose
-- Mobile application architecture
-- Firebase integration
-- Local persistence with Room
-- Clean Architecture concepts
-- Separation of responsibilities
-- Mobile UI development
-
-## 👩‍💻 Author
+## Author
 
 **Daniela Brito**
+
+[GitHub](https://github.com/danielabrito2003-netizen) | [LinkedIn](https://www.linkedin.com/in/daniela-brito-dev)
